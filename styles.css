@@ -533,3 +533,88 @@ button:not(:disabled) { cursor: pointer; }
   .content { transition: none; }
   .takeover { transition: none; }
 }
+
+.hold {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--paper);
+  color: var(--yellow);
+  padding: 28px 22px 22px;
+}
+body:has(.hold) { overflow: hidden; }
+.hold__inner {
+  width: min(1100px, 100%);
+  margin: auto 0;
+}
+.hold__kicker {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.hold__hed {
+  margin: 8px 0 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(72px, 14vw, 156px);
+  line-height: 0.84;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-shadow: 0.045em 0.045em 0 #924b12;
+}
+.hold__mark {
+  font-family: var(--script);
+  font-style: normal;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.72em;
+  display: inline-block;
+  position: relative;
+  top: -0.04em;
+  padding: 0 0.06em;
+  transform: rotate(-7deg);
+  transform-origin: 50% 60%;
+  text-shadow: none;
+}
+.hold__mark svg {
+  position: absolute;
+  left: -6%;
+  bottom: -0.18em;
+  width: 112%;
+  height: auto;
+  overflow: visible;
+}
+.hold__mark path {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: pen-draw 0.55s 0.35s cubic-bezier(0.2, 0, 0.15, 1) forwards;
+}
+.hold__dek {
+  max-width: 34rem;
+  margin: 22px 0 0;
+  font-size: clamp(18px, 2.2vw, 22px);
+  line-height: 1.45;
+}
+.hold__paid {
+  margin: 24px 0 0;
+  max-width: 36rem;
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+@keyframes pen-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hold__mark path { animation: none; stroke-dashoffset: 0; }
+}
+
