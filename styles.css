@@ -109,6 +109,11 @@ button:not(:disabled) { cursor: pointer; }
   box-shadow: 0 0.1875em 0.375em -0.1875em rgba(19, 17, 12, 0.25);
 }
 .takeover__btn:hover { background: var(--brand-deep); color: var(--yellow); }
+.takeover__btn[aria-disabled],
+.ftnav .btn[aria-disabled] {
+  cursor: default;
+  pointer-events: none;
+}
 .takeover__btn--other { text-transform: none; font-size: 18px; }
 .takeover__close {
   position: absolute;
